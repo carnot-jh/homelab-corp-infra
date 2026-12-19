@@ -9,6 +9,7 @@
 | 환경 | Windows 노트북 32GB, VMware Workstation Pro 17, VM 6대 (총 약 16GB) |
 | 범위 | 방화벽·망 분리, AD/DNS/DHCP/GPO, 메일(AD 연동), 모니터링·알림, 3-2-1 백업(AWS S3), VDI(RDS) |
 | 핵심 결과 | 복구 시나리오 **5개 모두 목표 RTO 안에 복구**, S3 백업은 서버 키로 **삭제 불가** 검증 |
+| 포트폴리오 PDF | [docs/portfolio.pdf](docs/portfolio.pdf) (7쪽 요약본) |
 | 상세 기록 | 일일 구축록·스크린샷·트러블슈팅: 노션 포트폴리오 (링크는 제출 자료 참고) |
 
 ---
@@ -137,6 +138,8 @@ flowchart LR
 ```
 .
 ├── README.md
+├── docs/
+│   └── portfolio.pdf              # 포트폴리오 요약본 (7쪽)
 ├── scripts/
 │   ├── homelab-backup.sh          # OPS01 통합 백업 (가져오기 → restic 로컬 → S3 copy)
 │   └── dc01-backup.ps1            # DC01 시스템 상태 + 공유 폴더 백업
