@@ -1,0 +1,14 @@
+# MAIL01 /etc/postfix/ad_virtual_mailbox_maps.cf
+# 받는 주소가 AD에 있는 사용자인지 확인하고 메일함 경로를 돌려줌 (글로벌 카탈로그 3268: 참조 응답 없이 조회)
+server_host     = 10.10.10.10
+server_port     = 3268
+version         = 3
+bind            = yes
+start_tls       = no
+bind_dn         = svc-mail@corp.lab.internal
+bind_pw         = <REDACTED>
+search_base     = dc=corp,dc=lab,dc=internal
+scope           = sub
+query_filter    = (&(objectclass=person)(userPrincipalName=%s))
+result_attribute= userPrincipalName
+result_format   = %d/%u/Maildir/

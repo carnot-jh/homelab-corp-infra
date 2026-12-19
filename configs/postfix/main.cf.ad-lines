@@ -1,0 +1,4 @@
+# main.cf 에서 AD를 보도록 바꾼 두 줄 (나머지는 iRedMail 기본값)
+# postconf -e 로 적용
+virtual_mailbox_maps = proxy:ldap:/etc/postfix/ad_virtual_mailbox_maps.cf
+smtpd_sender_login_maps = proxy:ldap:/etc/postfix/ad_sender_login_maps.cf

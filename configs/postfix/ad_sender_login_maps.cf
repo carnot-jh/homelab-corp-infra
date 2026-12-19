@@ -1,0 +1,13 @@
+# MAIL01 /etc/postfix/ad_sender_login_maps.cf
+# 로그인한 사용자가 자기 주소로만 보내는지 확인 (비활성화된 AD 계정은 제외)
+server_host     = 10.10.10.10
+server_port     = 3268
+version         = 3
+bind            = yes
+start_tls       = no
+bind_dn         = svc-mail@corp.lab.internal
+bind_pw         = <REDACTED>
+search_base     = dc=corp,dc=lab,dc=internal
+scope           = sub
+query_filter    = (&(userPrincipalName=%s)(objectClass=person)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))
+result_attribute= userPrincipalName
