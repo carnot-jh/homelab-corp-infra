@@ -137,12 +137,14 @@ flowchart LR
 ```
 .
 ├── README.md
-├── docs/            # 설계서, 망 구성도, IP 계획
 ├── scripts/
-│   ├── homelab-backup.sh     # OPS01 통합 백업 (restic + S3 copy)
-│   └── dc01-backup.ps1       # DC01 시스템 상태 + 공유 폴더 백업
-├── configs/         # 비밀값을 지운 설정 예시 (pfSense 규칙, Postfix·Dovecot AD 연동, systemd 타이머)
-└── screenshots/     # 주요 화면 (계정 ID·비밀번호 가림)
+│   ├── homelab-backup.sh          # OPS01 통합 백업 (가져오기 → restic 로컬 → S3 copy)
+│   └── dc01-backup.ps1            # DC01 시스템 상태 + 공유 폴더 백업
+└── configs/
+    ├── systemd/                   # 매일 03:00 백업 타이머
+    ├── postfix/                   # AD 연동: 수신자 확인·발신자 검증 (비밀번호 가림)
+    ├── dovecot/dovecot-ldap.conf  # AD 연동: IMAP·웹메일 로그인 (비밀번호 가림)
+    └── restic.env.example         # restic 설정 예시 (값은 자리표시자)
 ```
 
 > 비밀번호, AWS 키, restic 비밀번호, 서비스 계정 비밀번호는 저장소에 포함하지 않았습니다.
